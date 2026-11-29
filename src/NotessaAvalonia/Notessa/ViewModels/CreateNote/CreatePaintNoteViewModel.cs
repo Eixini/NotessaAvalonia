@@ -36,6 +36,8 @@ public partial class CreatePaintNoteViewModel : ObservableObject {
     public string NoteCreateButtonText => "Создать";
     public string NoteCancelButtonText => "Отменить";
     public string ClearCanvasButtonText => "Очистить";
+    public string UndoButton => "Undo";
+    public string RedoButton => "Redo";
 
 
     private readonly Stack<Stroke> _redoStack = new();

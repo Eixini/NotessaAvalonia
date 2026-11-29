@@ -82,10 +82,10 @@
                     Spacing="10"
                     Margin="10">
             
-            <Button Content="Undo"
+            <Button Content="{Binding UndoButton}"
                     Command="{Binding UndoCommand}" />
             
-            <Button Content="Redo"
+            <Button Content="{Binding RedoButton}"
                     Command="{Binding RedoCommand}" />
             
             <Button Content="{Binding ClearCanvasButtonText}"

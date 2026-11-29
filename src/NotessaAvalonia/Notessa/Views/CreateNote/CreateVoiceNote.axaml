@@ -1,0 +1,171 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Notessa.ViewModels"
+             x:Class="Notessa.Views.CreateVoiceNoteView"
+             x:DataType="vm:CreateVoiceNoteViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             Theme="{DynamicResource CustomUserControl}">
+
+    <!--   Главный грид   -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <!--   Грид с названием голосовой заметки   -->
+        <Grid
+            Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Margin="5"
+                Content="{Binding VoiceNoteNameLabel}"/>
+            
+            <TextBox
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Margin="5"
+                Text="{Binding VoiceNoteName}"/>
+            
+        </Grid>
+        <!--   Грид с дедлайном   -->
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Horizontal">
+            <CheckBox
+                Content="{Binding IsDeadlineLabel}"
+                IsChecked="{Binding IsDeadlineChecked}"
+                Margin="5"/>
+
+            <DatePicker
+                SelectedDate="{Binding SelectedDate}"
+                IsEnabled="{Binding IsDeadlineChecked}"
+                MinYear="2026/01/01"
+                Margin="5"/>
+            <TimePicker
+                SelectedTime="{Binding SelectedTime}"
+                IsEnabled="{Binding IsDeadlineChecked}"
+                Margin="5"/>
+        </StackPanel>
+        <!--   Грид со списком аудиоустройств   -->
+        <Grid
+            Grid.Row="2"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Label
+                Grid.Column="0"
+                Content="{Binding AudioListLabel}"/>
+            <ComboBox
+                Grid.Column="1"
+                ItemsSource="{Binding Microphones}"
+                SelectedItem="{Binding SelectedMicrophone}"/>
+            <Button
+                Grid.Column="2"
+                Content="{Binding RefreshButtonText}"
+                Command="{Binding RefreshDevicesCommand}"/>
+            
+        </Grid>
+        <!--   Грид с таймингом, кнопками записи и стопа   -->
+        <Grid
+            Grid.Row="3"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            
+            <Label
+                Grid.Row="0"
+                FontSize="48"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Margin="5"
+                Content="{Binding DurationLabel}"/>
+            
+            <Grid
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="5"
+                Grid.Row="1">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button
+                    Grid.Column="0"
+                    Command="{Binding RecordVoiceNoteCommand}">
+                    <Image
+                        Width="32"
+                        Height="32"
+                        Source="/Assets/Buttons/play.ico"/>
+                </Button>
+
+                <Button
+                    Grid.Column="1"
+                    Command="{Binding StopVoiceNoteCommand}"
+                    CommandParameter="{Binding $parent[Window]}">
+                    <Image
+                        Width="32"
+                        Height="32"
+                        Source="/Assets/Buttons/stop.ico"/>
+                </Button>
+                    
+            </Grid>
+            
+
+        </Grid>
+        <!--   Грид с кнопками сохранения и отмены создания заметки   -->
+        <Grid
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Margin="5"
+            Grid.Row="4">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Content="{Binding VoiceNoteCancelButtonText}"
+                Command="{Binding CancelNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+
+        </Grid>
+
+        <Label
+            Grid.Row="5"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Margin="5"
+            Content="{Binding ErrorLabel}"/>
+        
+    </Grid>
+    
+</UserControl>

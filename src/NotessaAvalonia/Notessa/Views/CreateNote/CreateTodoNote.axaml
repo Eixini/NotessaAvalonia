@@ -1,0 +1,166 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="using:Notessa.Models"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Notessa.Views.CreateTodoNoteView"
+             xmlns:vm="using:Notessa.ViewModels"
+             x:DataType="vm:CreateTodoNoteViewModel"
+             Theme="{DynamicResource CustomUserControl}">
+  
+    <!--   Главный грид   -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!--   Грид с названием заметки   -->
+        <Grid
+            Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label
+                Grid.Column="0"
+                Margin="5"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Content="{Binding TextNoteNameLabel}"/>
+
+            <TextBox
+                Grid.Column="1"
+                Margin="5"
+                Text="{Binding TextNoteName}"/>
+            
+        </Grid>
+
+        <!--   Грид с дедлайном заметки   -->
+        <Grid
+            Grid.Row="1">
+
+            <StackPanel
+                Grid.Row="1"
+                Orientation="Horizontal">
+                <CheckBox
+                    Content="{Binding IsDeadlineLabel}"
+                    IsChecked="{Binding IsDeadlineChecked}"
+                    Margin="5"/>
+
+                <DatePicker
+                    SelectedDate="{Binding SelectedDate}"
+                    IsEnabled="{Binding IsDeadlineChecked}"
+                    MinYear="2026/01/01"
+                    Margin="5"/>
+                <TimePicker
+                    SelectedTime="{Binding SelectedTime}"
+                    IsEnabled="{Binding IsDeadlineChecked}"
+                    Margin="5"/>
+            </StackPanel>
+
+        </Grid>
+
+        <!--   Грид с кнопками   -->
+        <Grid
+            Grid.Row="2">
+
+            <StackPanel
+                Orientation="Horizontal">
+                
+                <Button
+                    Margin="5"
+                    Command="{Binding AddNoteItemCommand}">
+                    <Image
+                        Source="/Assets/Buttons/add.ico"
+                        Width="24"
+                        Height="24"/>
+                </Button>
+
+                <Button
+                    Margin="5"
+                    Command="{Binding DeleteNoteItemCommand}">
+                    <Image
+                        Source="/Assets/Buttons/garbage.ico"
+                        Width="24"
+                        Height="24"/>
+                </Button>
+                
+                <Label 
+                    Content="{Binding NoteItemContent}"/>
+                
+                <TextBox
+                    Text="{Binding NoteItem}"/>
+                
+            </StackPanel>
+
+        </Grid>
+
+        <!--   Грид с ЛистБоксом   -->
+        <ScrollViewer
+            Grid.Row="3">
+
+            <ListBox ItemsSource="{Binding NoteItems}"
+                     SelectedItem="{Binding SelectedItem}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:TodoItemModel">
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding IsChecked}"/>
+                            <Label Content="{Binding Text}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+        </ScrollViewer>
+
+        <!--   Грид с кнопками сохранения и отмены   -->
+        <Grid
+            Grid.Row="4"
+            HorizontalAlignment="Center">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Content="{Binding NoteCreateButtonText}"
+                Command="{Binding CreateNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Content="{Binding NoteCancelButtonText}"
+                Command="{Binding CancelNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+            
+        </Grid>
+
+        <!--   Грид с ЕррорЛейблом   -->
+        <Grid
+            Grid.Row="5">
+
+            <Label
+                Grid.Row="4"
+                Margin="5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{Binding ErrorLabel}"/>
+            
+        </Grid>
+        
+    </Grid>
+    
+</UserControl>

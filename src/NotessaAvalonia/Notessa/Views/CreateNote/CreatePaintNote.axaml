@@ -1,0 +1,181 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Notessa.Views.CreatePaintNoteView"
+             xmlns:vm="using:Notessa.ViewModels"
+             xmlns:models="using:Notessa.Models"
+             x:DataType="vm:CreatePaintNoteViewModel"
+             xmlns:controls="using:Notessa.Controls"
+             Theme="{DynamicResource CustomUserControl}">
+
+    <!--Главный грид-->
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--   Грид с названием заметки   -->
+        <Grid
+            Grid.Row="0">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label
+                Grid.Column="0"
+                Margin="5"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Content="{Binding TextNoteNameLabel}"/>
+
+            <TextBox
+                Grid.Column="1"
+                Margin="5"
+                Text="{Binding NoteName}"/>
+            
+        </Grid>
+        <!--   Грид с Дедлайном заметки   -->
+        <Grid
+            Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <CheckBox
+                Grid.Column="0"
+                Content="{Binding IsDeadlineLabel}"
+                IsChecked="{Binding IsDeadlineChecked}"
+                Margin="5"/>
+
+            <DatePicker
+                Grid.Column="1"
+                SelectedDate="{Binding SelectedDate}"
+                IsEnabled="{Binding IsDeadlineChecked}"
+                MinYear="2026/01/01"
+                Margin="5"/>
+
+            <TimePicker
+                Grid.Column="2"
+                SelectedTime="{Binding SelectedTime}"
+                IsEnabled="{Binding IsDeadlineChecked}"
+                Margin="5"/>
+            
+        </Grid>
+        <!--   Грид с настройкой кистью, Undo/Redo и т.д   -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    Margin="10">
+            
+            <Button Content="Undo"
+                    Command="{Binding UndoCommand}" />
+            
+            <Button Content="Redo"
+                    Command="{Binding RedoCommand}" />
+            
+            <Button Content="{Binding ClearCanvasButtonText}"
+                    Command="{Binding ClearCommand}" />
+
+            <ColorPicker
+                Color="{Binding SelectedColor}" />
+
+            <Slider
+                Minimum="1"
+                Maximum="20"
+                Width="100"
+                Value="{Binding SelectedThickness}"/>
+            
+        </StackPanel>
+        
+        <!--   Грид с холстом   -->
+        <Grid
+            Grid.Row="3">
+
+            <!-- Холст для рисования -->
+            <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Margin="10">
+                <ItemsControl x:Name="DrawingCanvas"
+                              ItemsSource="{Binding Strokes}"
+                              Background="White"
+                              ClipToBounds="True"
+                              PointerPressed="OnPointerPressed"
+                              PointerMoved="OnPointerMoved"
+                              PointerReleased="OnPointerReleased">
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <Canvas />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="models:Stroke">
+                            <Polyline Points="{Binding Points}"
+                                      Stroke="{Binding Color}"
+                                      StrokeThickness="{Binding Thickness}"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+        </Grid>
+        <!--   Грид с кнопками сохранения и отмены   -->
+        <Grid
+            Grid.Row="4"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Margin="5">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Content="{Binding NoteCreateButtonText}"
+                Command="{Binding SaveImageCommand}"
+                CommandParameter="{Binding #DrawingCanvas}"/>
+            
+            <!-- Передаем сам холст по имени x:Name в команду сохранения -->
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Content="{Binding NoteCancelButtonText}"
+                Command="{Binding CancelNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+
+        </Grid>
+        <!--   Грид с ERROR LABEL   -->
+        <Grid
+            Grid.Row="5">
+
+            <Label
+                Grid.Row="4"
+                Margin="5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{Binding ErrorLabel}"/>
+
+        </Grid>
+        
+    </Grid>
+    
+</UserControl>

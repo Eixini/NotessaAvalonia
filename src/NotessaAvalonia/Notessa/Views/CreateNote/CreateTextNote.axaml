@@ -1,0 +1,116 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Notessa.ViewModels"
+             x:Class="Notessa.Views.CreateTextNoteView"
+             x:DataType="vm:CreateTextNoteViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             Theme="{DynamicResource CustomUserControl}">
+
+    <!-- Главный грид контрола создания текстовых заметок -->
+    <ScrollViewer>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- Название заметки -->
+            <Grid
+                Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="5*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Label
+                    Grid.Column="0"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Content="{Binding TextNoteNameLabel}"/>
+                
+                <TextBox
+                    Grid.Column="1"
+                    Margin="5"
+                    Text="{Binding TextNoteName}"/>
+            </Grid>
+            <!-- Дедлайн заметки -->
+            <StackPanel
+                Grid.Row="1"
+                Orientation="Horizontal">
+                <CheckBox
+                    Content="{Binding IsDeadlineLabel}"
+                    IsChecked="{Binding IsDeadlineChecked}"
+                    Margin="5"/>
+
+                <DatePicker
+                    SelectedDate="{Binding SelectedDate}"
+                    IsEnabled="{Binding IsDeadlineChecked}"
+                    MinYear="2026/01/01"
+                    Margin="5"/>
+                <TimePicker
+                    SelectedTime="{Binding SelectedTime}"
+                    IsEnabled="{Binding IsDeadlineChecked}"
+                    Margin="5"/>
+            </StackPanel>
+            <!-- Содержимое заметки -->
+            <Grid
+                Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Label
+                    Grid.Row="0"
+                    Margin="5"
+                    Content="{Binding TextNoteContentLabel}"/>
+                <TextBox
+                    Grid.Row="1"
+                    Margin="5"
+                    TextWrapping="Wrap"
+                    AcceptsReturn="True"
+                    AcceptsTab="True"
+                    Text="{Binding TextNoteContent}"/>
+            </Grid>
+            <!-- Кнопка записи заметки -->
+            <Grid
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="5"
+                Grid.Row="3">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                
+                <Button
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Content="{Binding TextNoteCreateButtonText}"
+                    Command="{Binding CreateNoteMethodCommand}"
+                    CommandParameter="{Binding $parent[Window]}"/>
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Content="{Binding TextNoteCancelButtonText}"
+                    Command="{Binding CancelNoteMethodCommand}"
+                    CommandParameter="{Binding $parent[Window]}"/>
+            </Grid>
+            <Label
+                Grid.Row="4"
+                Margin="5"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Content="{Binding ErrorLabel}"/>
+        </Grid>
+        
+    </ScrollViewer>
+    
+</UserControl>

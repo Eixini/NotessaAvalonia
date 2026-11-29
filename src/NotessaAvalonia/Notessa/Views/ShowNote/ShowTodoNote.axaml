@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:m="using:Notessa.Models"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Notessa.Views.ShowTodoNoteView"
+             xmlns:vm="using:Notessa.ViewModels"
+             x:DataType="vm:ShowTodoNoteViewModel"
+             Theme="{DynamicResource CustomUserControl}">
+
+    <!--   Главный грид   -->
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--   Грид с названием заметки   -->
+        <Grid
+            Grid.Row="0">
+
+            <StackPanel
+                Orientation="Horizontal">
+                
+                <Label
+                    Content="{Binding TextNoteNameLabel}"/>
+
+                <Label
+                    Content="{Binding NoteNameLabel}"/>
+                
+            </StackPanel>
+            
+        </Grid>
+        
+        <!--   Скролл со списком итемов   -->
+        <ScrollViewer
+            Grid.Row="1">
+
+            <ListBox ItemsSource="{Binding NoteItems}"
+                     SelectedItem="{Binding SelectedItem}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:TodoItemModel">
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox IsChecked="{Binding IsChecked}"/>
+                            <Label Content="{Binding Text}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+        </ScrollViewer>
+        
+        <!--   Кнопки сохранения и закрытия   -->
+        <Grid
+            Grid.Row="2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Content="{Binding NoteSaveButtonText}"
+                Command="{Binding SaveNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+            <Button
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Content="{Binding NoteCancelButtonText}"
+                Command="{Binding CancelNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+            
+        </Grid>
+        
+    </Grid>
+    
+</UserControl>

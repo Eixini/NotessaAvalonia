@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Notessa.Views.NoteTableView"
+             xmlns:m="using:Notessa.Models"
+             xmlns:vm="using:Notessa.ViewModels"
+             x:DataType="vm:NoteTableViewModel"
+             Theme="{DynamicResource CustomUserControl}">
+  
+    <!--   Главный грид   -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!--   Грид с Лейблом   -->
+        <Grid
+            Grid.Row="0"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+            <Label 
+                Content="{Binding NoteListLabel}"/>
+        </Grid>
+
+        <!--   Грид с сортировкой   -->
+        <Grid
+            Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button
+                Grid.Column="0"
+                Margin="5"
+                Command="{Binding NotesInitilizationCommand}">
+                <Image
+                    Source="/Assets/Buttons/refresh.ico"
+                    Width="24"
+                    Height="24"/>
+            </Button>
+            
+            <ComboBox
+                Grid.Column="1"
+                Margin="5"
+                Height="24"
+                PlaceholderText="{Binding NoteTypePlaceholder}"
+                ItemsSource="{Binding NoteTypeList}"
+                SelectedIndex="{Binding SelectedTypeNote}"/>
+
+        </Grid>
+
+        <!--   Грид с ТеблВью   -->
+        <ScrollViewer
+            Grid.Row="2">
+
+            <TableView
+                ItemsSource="{Binding Notes}"
+                CanUserResizeColumns="False"
+                SelectedItem="{Binding SelectedNote}">
+                <TableView.Columns>
+                    <TableViewColumn
+                        Header="{Binding NoteTypeColumn}"
+                        Width="Auto"
+                        Binding="{Binding NoteType}" />
+
+                    <TableViewColumn
+                        Header="{Binding NoteNameColumn}"
+                        Width="Auto"
+                        Binding="{Binding NoteName}" />
+
+                    <TableViewColumn
+                        Header="{Binding NoteDateCreateColumn}"
+                        Width="*"
+                        Binding="{Binding DateCreate}" />
+
+                    <TableViewColumn
+                        Header="{Binding NoteDateChangeColumn}"
+                        Width="*"
+                        Binding="{Binding DateDeadline}" />
+
+                </TableView.Columns>
+
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="DoubleTapped">
+                        <InvokeCommandAction Command="{Binding OpenNoteCommand}" 
+                                             CommandParameter="{Binding $parent[Window]}"/>
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                
+            </TableView>
+            
+        </ScrollViewer>
+
+        <!--   Грид с закрытием контрола   -->
+        <Grid
+            Grid.Row="3"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+
+            <Button
+                VerticalAlignment="Center"
+                Content="{Binding CancelButtonText}"
+                Command="{Binding CancelNoteMethodCommand}"
+                CommandParameter="{Binding $parent[Window]}"/>
+
+        </Grid>
+        
+    </Grid>
+    
+</UserControl>

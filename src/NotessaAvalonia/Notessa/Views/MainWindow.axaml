@@ -1,0 +1,166 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="1000"
+        d:DesignHeight="500"
+        Width="1000"
+        Height="500"
+        xmlns:vm="using:Notessa.ViewModels"
+        x:Class="Notessa.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/notessa_logo.ico"
+        Title="Notessa"
+        CanResize="False"
+        SystemDecorations="None"
+        WindowStartupLocation="CenterScreen"
+        Theme="{DynamicResource CustomWindow}">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles >
+        <Style Selector="Border">
+            <Setter Property="Theme" Value="{DynamicResource CustomBorder}"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Theme" Value="{DynamicResource CustomButton}"/>
+        </Style>
+        <Style Selector="Image">
+            <Setter Property="Theme" Value="{DynamicResource CustomImage}"/>
+        </Style>
+    </Window.Styles>
+
+    <Border
+        Classes="mainWindowBorder">
+
+        <!--   Main Grid   -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="13*"/>
+            </Grid.RowDefinitions>
+
+            <!--   Грид панель кнопок управления окном   -->
+            <Border
+                Classes="fragmentBorder"
+                PointerMoved="Window_PointerMoved"
+                PointerPressed="Window_PointerPressed"
+                PointerReleased="Window_PointerReleased">
+
+                <StackPanel
+                    Grid.Row="0">
+                    <Button
+                        Classes="controlButton"
+                        Command="{Binding CloseWindowMethodCommand}">
+                        <Image
+                            Source="/Assets/Buttons/close.ico"
+                            Width="16"
+                            Height="16"/>
+                    </Button>
+                </StackPanel>
+
+            </Border>
+
+            <!--   Основной грид   -->
+            <Grid
+                Grid.Row="1">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Classes="fragmentBorder">
+
+                    <Grid>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!--   Кнопки создания заметок и просмотра   -->
+                        <StackPanel
+                            Grid.Row="0">
+
+                            <Button
+                                Command="{Binding CreateTextNoteMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/NoteType/text.ico"/>
+                            </Button>
+
+                            <Button
+                                Command="{Binding CreateVoiceNoteMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/NoteType/voice.ico"/>
+                            </Button>
+
+                            <Button
+                                Command="{Binding CreateVideoNoteMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/NoteType/video.ico"/>
+                            </Button>
+
+                            <Button
+                                Command="{Binding CreatePaintNoteMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/NoteType/paint.ico"/>
+                            </Button>
+
+                            <Button
+                                Command="{Binding CreateTodoNoteMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/NoteType/todo.ico"/>
+                            </Button>
+                        </StackPanel>
+
+                        <Grid
+                            Grid.Row="1">
+
+                            <Button
+                                Command="{Binding NoteTableMethodCommand}"
+                                Classes="createNoteButtons">
+                                <Image
+                                    Classes="createNoteImage"
+                                    Source="/Assets/Buttons/table_view.ico"/>
+                            </Button>
+                            
+                        </Grid>
+                        
+                    </Grid>
+                        
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Classes="fragmentBorder">
+                    
+                    <!--   Основной контент   -->
+                    <Grid>
+                        <ContentControl
+                            Content="{Binding CurrentViewModelContent}"/>
+                    </Grid>
+                 </Border>
+            </Grid>
+        </Grid>
+        
+    </Border>
+
+</Window>

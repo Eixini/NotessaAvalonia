@@ -1,5 +1,9 @@
+using System;
+
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -10,7 +14,15 @@ public partial class MainWindowViewModel : ObservableObject {
     [ObservableProperty]
     private ObservableObject? currentViewModelContent;
     // Управляющие кнопки
-    public string CloseWindowImageSource => "/Assets/Buttons/close.ico";
+    public Bitmap CloseWindowImageSource => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/Buttons/close.ico")));
+    // Иконки для заметок
+    public Bitmap TextNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/NoteType/text.ico")));
+    public Bitmap VoiceNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/NoteType/voice.ico")));
+    public Bitmap VideoNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/NoteType/video.ico")));
+    public Bitmap PaintNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/NoteType/paint.ico")));
+    public Bitmap TodoNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/NoteType/todo.ico")));
+
+    public Bitmap TableNoteIco => new Bitmap(AssetLoader.Open(new Uri("avares://Notessa/Assets/Buttons/table_view.ico")));
 
     // Блок создания заметок
     public string CreateNoteLabel => "Создать";

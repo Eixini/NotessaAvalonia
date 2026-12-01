@@ -58,7 +58,7 @@
                         Classes="controlButton"
                         Command="{Binding CloseWindowMethodCommand}">
                         <Image
-                            Source="/Assets/Buttons/close.ico"
+                            Source="{Binding CloseWindowImageSource}"
                             Width="16"
                             Height="16"/>
                     </Button>
@@ -95,7 +95,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/NoteType/text.ico"/>
+                                    Source="{Binding TextNoteIco}"/>
                             </Button>
 
                             <Button
@@ -103,7 +103,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/NoteType/voice.ico"/>
+                                    Source="{Binding VoiceNoteIco}"/>
                             </Button>
 
                             <Button
@@ -111,7 +111,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/NoteType/video.ico"/>
+                                    Source="{Binding VideoNoteIco}"/>
                             </Button>
 
                             <Button
@@ -119,7 +119,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/NoteType/paint.ico"/>
+                                    Source="{Binding PaintNoteIco}"/>
                             </Button>
 
                             <Button
@@ -127,7 +127,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/NoteType/todo.ico"/>
+                                    Source="{Binding TodoNoteIco}"/>
                             </Button>
                         </StackPanel>
 
@@ -139,7 +139,7 @@
                                 Classes="createNoteButtons">
                                 <Image
                                     Classes="createNoteImage"
-                                    Source="/Assets/Buttons/table_view.ico"/>
+                                    Source="{Binding TableNoteIco}"/>
                             </Button>
                             
                         </Grid>
